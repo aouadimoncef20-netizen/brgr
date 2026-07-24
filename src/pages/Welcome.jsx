@@ -20,7 +20,7 @@ const Welcome = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40" />
       </div>
 
-      <motion.header className="fixed top-0 left-0 z-50 p-container-padding" variants={containerVariants} initial="hidden" animate="visible">
+      <motion.header className="fixed top-0 left-0 z-50 p-4 md:p-container-padding" variants={containerVariants} initial="hidden" animate="visible">
         <motion.div variants={itemVariants} className="flex items-center gap-stack-sm hover:scale-105 transition-transform duration-300 cursor-pointer">
           <img alt="BRGR Logo" className="w-20 h-20 md:w-24 md:h-24 object-contain drop-shadow-2xl"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4BXKGAX8qVgGdlL7gRnaIGdBTmx36ZvV30K39pQkLgqp5l_2MtgC_wRXrQocI8WHh0gj4-uRHyYnc4G68uTg2V2RONXkGGJjzvnkFDAMi7SH0gBCaVjMBPeHReVluZaPlk6L2Jc3JjLTHm9IxRDR4DoPQxe74zFo2Oyg6TvCUpDGyVcQktS8ftG9kZHh_TuLIgMkX0y5vDaK-hyrWdTDho3tSIFgAnqFMYd_0bivIOHkJ_1Pfzm-r" />
@@ -31,7 +31,7 @@ const Welcome = () => {
         </motion.div>
       </motion.header>
 
-      <motion.div className="fixed top-0 right-0 z-50 p-container-padding flex gap-stack-md" variants={containerVariants} initial="hidden" animate="visible">
+      <motion.div className="fixed top-0 right-0 z-50 p-4 md:p-container-padding flex gap-stack-sm md:gap-stack-md" variants={containerVariants} initial="hidden" animate="visible">
         {["language", "help"].map((icon) => (
           <motion.button key={icon} variants={itemVariants} whileHover={{ backgroundColor: "rgba(255,255,255,0.15)" }} whileTap={{ scale: 0.9 }}
             className="w-touch-target-min h-touch-target-min rounded-full glass-panel-dark flex items-center justify-center text-on-primary/90 hover:text-on-primary transition-colors">
@@ -40,7 +40,7 @@ const Welcome = () => {
         ))}
       </motion.div>
 
-      <main className="relative z-10 flex flex-col items-center justify-center h-full px-container-padding text-center">
+      <main className="relative z-10 flex flex-col items-center justify-center h-full px-4 md:px-container-padding text-center">
         <motion.div initial={{ opacity: 0, y: 40, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
           className="glass-panel-dark p-stack-lg md:p-stack-lg rounded-2xl max-w-4xl w-full shadow-2xl shadow-black/30 flex flex-col items-center gap-stack-md border border-white/5">
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.6 }}
@@ -67,7 +67,7 @@ const Welcome = () => {
       </main>
 
       <motion.footer initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, duration: 0.6 }}
-        className="fixed bottom-0 left-0 w-full z-10 p-container-padding flex justify-between items-end pointer-events-none">
+        className="fixed bottom-0 left-0 w-full z-10 p-4 md:p-container-padding flex justify-between items-end pointer-events-none">
         <div className="flex items-center gap-stack-sm glass-panel-dark py-unit px-stack-md rounded-full text-on-primary/70">
           <span className="material-symbols-outlined text-[18px]">verified</span>
           <span className="font-label-lg text-label-lg hidden sm:inline">Certified Fresh Daily</span>

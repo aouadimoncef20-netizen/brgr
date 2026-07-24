@@ -57,7 +57,7 @@ const OrderConfirmed = () => {
     <div className="bg-background text-on-background min-h-screen overflow-hidden font-body-lg">
       <canvas ref={canvasRef} className="fixed top-0 left-0 w-full h-full pointer-events-none z-10" />
 
-      <header className="flex justify-between items-center w-full px-container-padding h-touch-target-min bg-surface/80 backdrop-blur-md fixed top-0 left-0 z-50">
+      <header className="flex justify-between items-center w-full px-4 md:px-container-padding h-touch-target-min bg-surface/80 backdrop-blur-md fixed top-0 left-0 z-50">
         <span className="font-display-md text-display-md font-bold text-primary">BRGR</span>
         <div className="flex gap-stack-sm text-primary">
           {["language", "help"].map((icon) => (
@@ -66,7 +66,7 @@ const OrderConfirmed = () => {
         </div>
       </header>
 
-      <main className="relative flex flex-col items-center justify-center min-h-screen px-container-padding py-stack-lg z-20">
+      <main className="relative flex flex-col items-center justify-center min-h-screen px-4 md:px-container-padding py-stack-lg z-20">
         <div className="absolute inset-0 z-0 overflow-hidden opacity-15 pointer-events-none">
           <div className="absolute top-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-primary-fixed-dim blur-[120px]" />
           <div className="absolute bottom-[-10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-secondary-fixed blur-[150px]" />

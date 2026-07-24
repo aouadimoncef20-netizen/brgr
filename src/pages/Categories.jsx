@@ -41,16 +41,33 @@ const Categories = () => {
     <div className="bg-background text-on-background min-h-screen">
       <TopBar showBack={false} scrolled={scrolled} />
 
+      {/* Desktop cart badge */}
       {itemCount > 0 && (
-        <div className="fixed top-3 right-[420px] z-[60]">
+        <div className="hidden lg:block fixed top-3 right-[420px] z-[60]">
           <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="bg-error text-on-error text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg">{itemCount}</motion.div>
         </div>
       )}
 
-      <div ref={mainRef} className="pt-touch-target-min pr-[400px] h-screen overflow-y-auto scroll-hide">
-        <div className="px-container-padding pt-stack-md pb-stack-lg">
+      {/* Mobile cart FAB */}
+      {itemCount > 0 && (
+        <motion.button
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          whileTap={{ scale: 0.85 }}
+          onClick={() => navigate("/cart")}
+          className="lg:hidden fixed bottom-6 right-4 z-[60] w-14 h-14 rounded-full bg-primary text-white shadow-elevation-3 flex items-center justify-center active:scale-90 transition-all"
+        >
+          <span className="material-symbols-outlined text-[24px]">shopping_bag</span>
+          <span className="absolute -top-1 -right-1 bg-error text-on-error text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg">
+            {itemCount > 9 ? "9+" : itemCount}
+          </span>
+        </motion.button>
+      )}
+
+      <div ref={mainRef} className="pt-touch-target-min lg:pr-[400px] h-screen overflow-y-auto scroll-hide">
+        <div className="px-4 md:px-container-padding pt-stack-md pb-stack-lg">
           {/* Hero */}
-          <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-stack-lg relative rounded-2xl overflow-hidden h-[300px] md:h-[340px] group shadow-elevation-2">
+          <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-stack-lg relative rounded-2xl overflow-hidden h-[180px] md:h-[300px] lg:h-[340px] group shadow-elevation-2">
             <img alt="Hero Burger" className="w-full h-full object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-105"
               src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=1400&h=600&fit=crop" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
@@ -84,7 +101,7 @@ const Categories = () => {
         </div>
 
         {/* Footer */}
-        <footer className="border-t border-outline-variant/10 pt-stack-lg px-container-padding relative overflow-hidden">
+        <footer className="border-t border-outline-variant/10 pt-stack-lg px-4 md:px-container-padding relative overflow-hidden">
           <div className="absolute -bottom-10 -left-10 font-display-lg text-[120px] text-primary/5 select-none pointer-events-none leading-none">BRGR</div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-stack-lg mb-stack-lg relative z-10">
             <div className="space-y-stack-sm">
@@ -124,11 +141,11 @@ const Categories = () => {
         </footer>
       </div>
 
-      {/* Order Panel */}
-      <OrderPanel />
+      {/* Order Panel - Desktop only */}
+      <div className="hidden lg:block"><OrderPanel /></div>
 
-      {/* Quick Category Switcher */}
-      <div className="fixed left-0 bottom-0 top-touch-target-min w-[56px] flex flex-col items-center justify-center z-40">
+      {/* Quick Category Switcher - Desktop only */}
+      <div className="hidden lg:flex fixed left-0 bottom-0 top-touch-target-min w-[56px] flex-col items-center justify-center z-40">
         <div className="bg-surface/50 backdrop-blur-md border border-outline-variant/10 rounded-r-xl py-stack-md px-2 flex flex-col items-center gap-stack-md shadow-elevation-2">
           {categories.slice(0, 4).map((cat) => (
             <motion.button key={cat.id} whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.9 }} onClick={() => handleCategoryClick(cat.id)}

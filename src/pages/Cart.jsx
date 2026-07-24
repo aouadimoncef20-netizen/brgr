@@ -12,7 +12,7 @@ const Cart = () => {
     <div className="bg-background text-on-background min-h-screen">
       <TopBar title="Your Order" />
 
-      <main className="pt-touch-target-min pb-32 max-w-4xl mx-auto px-container-padding">
+      <main className="pt-touch-target-min pb-32 max-w-4xl mx-auto px-4 md:px-container-padding">
         <div className="pt-stack-md mb-stack-lg">
           <h1 className="font-display-lg text-headline-lg md:text-display-md text-primary">Your Order</h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant">

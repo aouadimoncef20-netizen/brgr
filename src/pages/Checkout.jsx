@@ -27,7 +27,7 @@ const Checkout = () => {
     <div className="bg-background text-on-background min-h-screen">
       <TopBar title="Checkout" />
 
-      <main className="pt-touch-target-min pb-32 max-w-5xl mx-auto px-container-padding">
+      <main className="pt-touch-target-min pb-32 max-w-5xl mx-auto px-4 md:px-container-padding">
         <div className="pt-stack-md mb-stack-lg">
           <h1 className="font-display-lg text-headline-lg md:text-display-md text-primary">Checkout</h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant">Complete your order</p>

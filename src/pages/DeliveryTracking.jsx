@@ -72,7 +72,7 @@ const DeliveryTracking = () => {
       <div className="fixed inset-0 w-full h-full z-0 opacity-30 pointer-events-none"><canvas ref={canvasRef} className="w-full h-full" /></div>
 
       <div className="relative z-10 min-h-screen flex flex-col">
-        <header className="w-full px-container-padding h-touch-target-min flex justify-between items-center bg-surface/30 backdrop-blur-xl sticky top-0 z-50 shadow-elevation-1">
+        <header className="w-full px-4 md:px-container-padding h-touch-target-min flex justify-between items-center bg-surface/30 backdrop-blur-xl sticky top-0 z-50 shadow-elevation-1">
           <button onClick={() => navigate(-1)} className="flex items-center gap-unit text-primary hover:scale-105 active:scale-95 transition-all duration-200">
             <span className="material-symbols-outlined font-bold">arrow_back</span>
             <span className="font-label-lg text-label-lg uppercase tracking-widest hidden sm:inline">Back</span>
@@ -85,7 +85,7 @@ const DeliveryTracking = () => {
           </div>
         </header>
 
-        <main className="flex-grow px-container-padding py-stack-lg max-w-[1600px] mx-auto w-full">
+        <main className="flex-grow px-4 md:px-container-padding py-stack-lg max-w-[1600px] mx-auto w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
             {/* Left */}
             <div className="lg:col-span-3 order-2 lg:order-1 space-y-stack-lg">
@@ -240,7 +240,7 @@ const DeliveryTracking = () => {
           </div>
         </main>
 
-        <footer className="w-full bg-surface-container-highest/40 backdrop-blur-md px-container-padding py-stack-md flex flex-wrap justify-center gap-stack-lg items-center mt-stack-lg border-t border-outline-variant/10">
+        <footer className="w-full bg-surface-container-highest/40 backdrop-blur-md px-4 md:px-container-padding py-stack-md flex flex-wrap justify-center gap-stack-lg items-center mt-stack-lg border-t border-outline-variant/10">
           {[{ icon: "verified", text: "Sustainable Packaging Guaranteed" }, { icon: "timer", text: "Estimated Delivery Accuracy 98%" }, { icon: "contactless", text: "Contactless Delivery Enabled" }].map((item, i) => (
             <div key={i} className="flex items-center gap-unit text-on-surface-variant/70">
               <span className="material-symbols-outlined text-[18px] text-primary">{item.icon}</span>

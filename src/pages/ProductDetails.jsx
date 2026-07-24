@@ -42,9 +42,9 @@ const ProductDetails = () => {
     <div className="bg-background text-on-background min-h-screen pb-40">
       <TopBar title="BRGR" scrolled={scrolled} />
 
-      <main className="pt-touch-target-min max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg min-h-screen px-container-padding items-start">
+      <main className="pt-touch-target-min max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg min-h-screen px-4 md:px-container-padding items-start">
         {/* Image Section */}
-        <div className="relative w-full h-[400px] md:h-[calc(100vh-180px)] md:sticky md:top-stack-lg flex items-center justify-center overflow-hidden rounded-2xl bg-surface-container-high/30">
+        <div className="relative w-full h-[280px] md:h-[400px] lg:h-[calc(100vh-180px)] md:sticky md:top-stack-lg flex items-center justify-center overflow-hidden rounded-2xl bg-surface-container-high/30">
           <div className="absolute inset-0 bg-primary-container/[0.03] rounded-2xl" />
           {product.image ? (
             <motion.img initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease: "easeOut" }}
@@ -197,15 +197,15 @@ const ProductDetails = () => {
 
       {/* Sticky Bottom Bar */}
       <motion.div initial={{ y: 100 }} animate={{ y: 0 }}
-        className="fixed bottom-0 left-0 w-full z-[60] glass-panel border-t border-outline-variant/20 px-container-padding py-stack-md flex flex-col md:flex-row justify-between items-center gap-stack-md shadow-elevation-4">
+        className="fixed bottom-0 left-0 w-full z-[60] glass-panel border-t border-outline-variant/20 px-4 md:px-container-padding py-3 md:py-stack-md flex flex-row justify-between items-center gap-stack-md shadow-elevation-4">
         <div className="hidden md:flex flex-col">
           <span className="font-label-lg text-label-lg text-on-surface-variant">Order Total</span>
           <span className="font-display-md text-headline-lg text-secondary font-bold">{totalPrice} DA</span>
         </div>
         <div className="flex items-center gap-stack-md w-full md:w-auto">
-          <div className="md:hidden flex flex-col">
-            <span className="text-[12px] text-on-surface-variant">Total</span>
-            <span className="font-headline-md text-headline-md text-secondary">{totalPrice} DA</span>
+          <div className="flex md:hidden flex-col">
+            <span className="text-[11px] text-on-surface-variant leading-tight">Total</span>
+            <span className="font-headline-md text-[18px] text-secondary font-bold leading-tight">{totalPrice} DA</span>
           </div>
           <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.95 }} onClick={handleAddToCart}
             className="flex-1 md:flex-none md:px-stack-lg h-touch-target-min bg-secondary-container text-on-secondary-container font-headline-md text-headline-md rounded-full shadow-lg hover:shadow-glow-secondary transition-all flex items-center justify-center gap-stack-md">
