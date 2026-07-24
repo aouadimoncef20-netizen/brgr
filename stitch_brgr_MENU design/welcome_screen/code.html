@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Welcome to BRGR</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#82bd95",
+                    "background": "#fcf9f8",
+                    "primary-container": "#0f4d2e",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#ffba31",
+                    "primary-fixed-dim": "#98d4ab",
+                    "surface-dim": "#dcd9d9",
+                    "tertiary-container": "#414343",
+                    "outline-variant": "#c0c9c0",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#b3f1c6",
+                    "surface": "#fcf9f8",
+                    "tertiary": "#2b2d2d",
+                    "surface-container-low": "#f6f3f2",
+                    "outline": "#707971",
+                    "surface-variant": "#e5e2e1",
+                    "on-tertiary-container": "#afb0b0",
+                    "on-surface-variant": "#404942",
+                    "surface-container-high": "#eae7e7",
+                    "inverse-surface": "#313030",
+                    "inverse-on-surface": "#f3f0ef",
+                    "secondary-container": "#ffba31",
+                    "on-surface": "#1c1b1b",
+                    "primary": "#00351c",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-primary-fixed-variant": "#145131",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "secondary": "#7d5700",
+                    "on-secondary-fixed": "#271900",
+                    "surface-bright": "#fcf9f8",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "surface-tint": "#306948",
+                    "on-secondary-fixed-variant": "#5f4100",
+                    "on-background": "#1c1b1b",
+                    "inverse-primary": "#98d4ab",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "secondary-fixed": "#ffdeaa",
+                    "on-secondary-container": "#6e4c00",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#002110",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "48px",
+                    "touch-target-min": "56px",
+                    "unit": "8px",
+                    "stack-sm": "12px",
+                    "stack-md": "24px",
+                    "gutter": "24px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Inter"],
+                    "headline-lg-mobile": ["Lexend"],
+                    "headline-lg": ["Lexend"],
+                    "display-lg": ["Lexend"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "price-display": ["Lexend"],
+                    "headline-md": ["Lexend"],
+                    "display-md": ["Lexend"]
+            },
+            "fontSize": {
+                    "label-lg": ["16px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "price-display": ["32px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-md": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-bounce-subtle {
+            animation: bounce-subtle 3s ease-in-out infinite;
+        }
+
+        .glass-panel {
+            background: rgba(0, 53, 28, 0.25);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-zoom {
+            animation: hero-zoom-in 20s infinite alternate linear;
+        }
+
+        @keyframes hero-zoom-in {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-on-background text-on-surface overflow-hidden font-body-md text-body-md h-screen w-screen selection:bg-secondary-container">
+<!-- Full Screen Background -->
+<div class="fixed inset-0 z-0 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center hero-zoom brightness-[0.7]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDNSFZ6uQv_X1qJ21cFkGOLb_tQUjuk2tq7_XOQnnVsEugMWdTZyJqjJHQ4GPpIn5W6uhv6rs6LFn04HnBsHJZBHVj2WWzAqCpHNCYABHnSeZtWZBJ4MdtnNNaRXSRzlANJXGZ09mQMvTGdrjgq1rUfBWws3meVc2IVfwjH25odeOO8tjFU96BY3T5pbL66sC_ltDyuUTocA0ZhUf_b2ssQCOmzjEhHCpYuOcxkraTqcOtzOnsgjyae')">
+</div>
+<!-- Gradient Overlay to anchor bottom content -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
+</div>
+<!-- Branding Layer (Top Left) -->
+<header class="fixed top-0 left-0 z-50 p-stack-lg">
+<div class="flex items-center gap-stack-sm hover:scale-105 transition-transform duration-300 cursor-pointer">
+<img alt="BRGR Logo" class="w-20 h-20 object-contain drop-shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4BXKGAX8qVgGdlL7gRnaIGdBTmx36ZvV30K39pQkLgqp5l_2MtgC_wRXrQocI8WHh0gj4-uRHyYnc4G68uTg2V2RONXkGGJjzvnkFDAMi7SH0gBCaVjMBPeHReVluZaPlk6L2Jc3JjLTHm9IxRDR4DoPQxe74zFo2Oyg6TvCUpDGyVcQktS8ftG9kZHh_TuLIgMkX0y5vDaK-hyrWdTDho3tSIFgAnqFMYd_0bivIOHkJ_1Pfzm-r"/>
+<div class="flex flex-col">
+<span class="font-display-md text-display-md leading-none text-primary-fixed drop-shadow-md">BRGR</span>
+<span class="font-label-lg text-label-lg tracking-widest text-primary-fixed-dim uppercase opacity-80">by Hicham Cook</span>
+</div>
+</div>
+</header>
+<!-- Language Selector & Help (Trailing Actions from TopAppBar logic) -->
+<div class="fixed top-0 right-0 z-50 p-stack-lg flex gap-stack-md">
+<button class="w-touch-target-min h-touch-target-min rounded-full glass-panel flex items-center justify-center text-on-primary hover:bg-white/20 transition-all active:scale-90">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="w-touch-target-min h-touch-target-min rounded-full glass-panel flex items-center justify-center text-on-primary hover:bg-white/20 transition-all active:scale-90">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<!-- Central Welcome Content -->
+<main class="relative z-10 flex flex-col items-center justify-center h-full px-container-padding text-center">
+<!-- Glassmorphism Text Box -->
+<div class="glass-panel p-stack-lg rounded-lg max-w-4xl w-full shadow-lg shadow-black/20 flex flex-col items-center gap-stack-md">
+<!-- Headline -->
+<h1 class="font-display-lg text-display-lg text-secondary-container drop-shadow-xl mb-stack-sm">
+                Welcome to BRGR
+            </h1>
+<!-- Subtitle -->
+<p class="font-headline-md text-headline-md text-on-primary max-w-2xl leading-tight opacity-90">
+                Fresh Burgers. Fresh Ingredients.<br/>
+                Made with <span class="text-secondary-fixed-dim font-bold">Passion.</span>
+</p>
+<!-- Spacing -->
+<div class="h-stack-md"></div>
+<!-- CTA Button -->
+<button class="group relative px-stack-lg py-stack-md bg-secondary-container hover:bg-secondary-fixed transition-all duration-300 rounded-lg shadow-2xl animate-bounce-subtle active:scale-95" onclick="handleStartOrdering()">
+<div class="flex items-center gap-stack-md">
+<span class="font-headline-md text-headline-md text-on-secondary-container uppercase tracking-tight">
+                        Start Ordering
+                    </span>
+<span class="material-symbols-outlined text-on-secondary-container text-[40px] group-hover:translate-x-2 transition-transform duration-300">
+                        arrow_forward
+                    </span>
+</div>
+<!-- Subtle glow effect -->
+<div class="absolute inset-0 rounded-lg bg-secondary-container/30 blur-xl -z-10 group-hover:blur-2xl transition-all"></div>
+</button>
+<!-- Micro-interaction / Prompt -->
+<div class="mt-stack-lg flex flex-col items-center gap-unit opacity-60">
+<p class="font-label-lg text-label-lg text-on-primary">Tap anywhere to begin</p>
+<div class="w-1 h-12 rounded-full bg-gradient-to-b from-white to-transparent"></div>
+</div>
+</div>
+</main>
+<!-- Kiosk Decorative Elements -->
+<footer class="fixed bottom-0 left-0 w-full z-10 p-stack-lg flex justify-between items-end pointer-events-none">
+<div class="flex items-center gap-stack-sm glass-panel py-unit px-stack-md rounded-full text-on-primary/70">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-lg text-label-lg">Certified Fresh Daily</span>
+</div>
+<div class="flex items-center gap-stack-sm glass-panel py-unit px-stack-md rounded-full text-on-primary/70">
+<span class="material-symbols-outlined text-[18px]">contactless</span>
+<span class="font-label-lg text-label-lg">Contactless Payment Ready</span>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for the start action
+        function handleStartOrdering() {
+            const btn = document.querySelector('button[onclick="handleStartOrdering()"]');
+            btn.classList.add('scale-110', 'brightness-125');
+            
+            // Visual feedback before "navigating"
+            setTimeout(() => {
+                const overlay = document.createElement('div');
+                overlay.className = 'fixed inset-0 bg-primary z-[100] transition-opacity duration-700 opacity-0';
+                document.body.appendChild(overlay);
+                setTimeout(() => overlay.style.opacity = '1', 50);
+                
+                // Reset/Next page simulation
+                setTimeout(() => {
+                    console.log("Navigating to Burgers menu...");
+                }, 800);
+            }, 200);
+        }
+
+        // Tap anywhere interaction
+        document.addEventListener('click', (e) => {
+            // If click isn't on a button or link, trigger the primary action
+            if (e.target.tagName !== 'BUTTON' && !e.target.closest('button')) {
+                handleStartOrdering();
+            }
+        });
+    </script>
+</body></html>

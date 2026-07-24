@@ -1,0 +1,352 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BRGR - Le Big Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#82bd95",
+                    "background": "#fcf9f8",
+                    "primary-container": "#0f4d2e",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#ffba31",
+                    "primary-fixed-dim": "#98d4ab",
+                    "surface-dim": "#dcd9d9",
+                    "tertiary-container": "#414343",
+                    "outline-variant": "#c0c9c0",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#b3f1c6",
+                    "surface": "#fcf9f8",
+                    "tertiary": "#2b2d2d",
+                    "surface-container-low": "#f6f3f2",
+                    "outline": "#707971",
+                    "surface-variant": "#e5e2e1",
+                    "on-tertiary-container": "#afb0b0",
+                    "on-surface-variant": "#404942",
+                    "surface-container-high": "#eae7e7",
+                    "inverse-surface": "#313030",
+                    "inverse-on-surface": "#f3f0ef",
+                    "secondary-container": "#ffba31",
+                    "on-surface": "#1c1b1b",
+                    "primary": "#00351c",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-primary-fixed-variant": "#145131",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "secondary": "#7d5700",
+                    "on-secondary-fixed": "#271900",
+                    "surface-bright": "#fcf9f8",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "surface-tint": "#306948",
+                    "on-secondary-fixed-variant": "#5f4100",
+                    "on-background": "#1c1b1b",
+                    "inverse-primary": "#98d4ab",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "secondary-fixed": "#ffdeaa",
+                    "on-secondary-container": "#6e4c00",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#002110",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "48px",
+                    "touch-target-min": "56px",
+                    "unit": "8px",
+                    "stack-sm": "12px",
+                    "stack-md": "24px",
+                    "gutter": "24px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "label-lg": ["Inter"],
+                    "headline-lg-mobile": ["Lexend"],
+                    "headline-lg": ["Lexend"],
+                    "display-lg": ["Lexend"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "price-display": ["Lexend"],
+                    "headline-md": ["Lexend"],
+                    "display-md": ["Lexend"]
+            },
+            "fontSize": {
+                    "label-lg": ["16px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "price-display": ["32px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-md": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glass-panel {
+            background: rgba(252, 249, 248, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero-float {
+            animation: subtle-float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden selection:bg-secondary-container" style="transition: opacity 0.5s ease-out;">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-touch-target-min bg-surface/80 backdrop-blur-md">
+<div class="flex items-center gap-stack-md">
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<span class="font-display-md text-headline-md font-bold text-primary">BRGR</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:scale-105 transition-transform cursor-pointer">language</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:scale-105 transition-transform cursor-pointer">help</span>
+</div>
+</header>
+<main class="pt-touch-target-min pb-32 max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg min-h-screen px-container-padding items-start">
+<!-- Image Section (Hero Focus) -->
+<div class="relative w-full h-[400px] md:h-[calc(100vh-200px)] md:sticky md:top-stack-lg flex items-center justify-center overflow-hidden rounded-lg">
+<div class="absolute inset-0 bg-primary-container/5 rounded-lg"></div>
+<img alt="Le Big Burger" class="w-full h-full hero-float z-10 drop-shadow-2xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhe3gu6emAsK8OeIl1BtCSgtG1qkbmNTOxVIv6_4nhcKxYfateefHjEFZwGOfViwNfrACACWYbtL7nA426TADP8FY9s1ih2Ajxli7bW2IgeFf4NwKmKL-hH2nKDhn4z8oPJI8G5fRxG5IBc73-7Pz4Xtl15uebzJXfxYwW15Jx4jeWfy3TZKvHr_idqTPG06Dgoe_0yDU2zYrbS31Xg6UAPSY3bRj-yJPT2gxpViVXSMr-oK71jQrv">
+<!-- Floating Decorative Element -->
+<div class="absolute top-10 right-10 glass-panel p-stack-md rounded-lg shadow-lg z-20 flex flex-col items-center">
+<span class="font-price-display text-price-display text-secondary">700 DA</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">Signature</span>
+</div>
+</div>
+<!-- Details Content Section -->
+<div class="flex flex-col gap-stack-lg pt-stack-md">
+<!-- Header & Nutritional Info -->
+<section class="flex flex-col gap-unit">
+<div class="flex justify-between items-end">
+<h1 class="font-display-lg text-headline-lg md:text-display-md text-primary">Le Big</h1>
+<div class="flex items-center gap-unit glass-panel px-stack-sm py-unit rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_fire_department</span>
+<span class="font-label-lg text-label-lg text-on-surface">850 Calories</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    A masterpiece of culinary engineering. Two flame-grilled beef patties layered with melting double cheese, nestled within a toasted artisanal brioche bun.
+                </p>
+</section>
+<!-- Ingredients List -->
+<section class="flex flex-col gap-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Ingredients</h3>
+<div class="flex flex-wrap gap-stack-sm">
+<div class="flex items-center gap-unit bg-surface-container-high px-stack-md py-stack-sm rounded-full border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+<span class="font-label-lg text-label-lg">200g Beef</span>
+</div>
+<div class="flex items-center gap-unit bg-surface-container-high px-stack-md py-stack-sm rounded-full border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">cheer</span>
+<span class="font-label-lg text-label-lg">Double Cheese</span>
+</div>
+<div class="flex items-center gap-unit bg-surface-container-high px-stack-md py-stack-sm rounded-full border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+<span class="font-label-lg text-label-lg">Burger Sauce</span>
+</div>
+<div class="flex items-center gap-unit bg-surface-container-high px-stack-md py-stack-sm rounded-full border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">eco</span>
+<span class="font-label-lg text-label-lg">Fresh Lettuce</span>
+</div>
+<div class="flex items-center gap-unit bg-surface-container-high px-stack-md py-stack-sm rounded-full border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary">bakery_dining</span>
+<span class="font-label-lg text-label-lg">Brioche Bun</span>
+</div>
+</div>
+</section>
+<!-- Quantity & Basic Config -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-unit">
+<label class="font-label-lg text-label-lg text-on-surface-variant">Quantity</label>
+<div class="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-full h-[64px] px-unit w-full max-w-[200px]">
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant active:scale-90 transition-all text-primary" onclick="decrement()">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="font-price-display text-price-display" id="qty">1</span>
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant active:scale-90 transition-all text-primary" onclick="increment()">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Extra Toppings -->
+<section class="flex flex-col gap-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Extra Toppings</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-sm">
+<!-- Checkbox Card 1 -->
+<label class="relative flex items-center justify-between p-stack-md rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-all group overflow-hidden">
+<input class="peer hidden" type="checkbox">
+<div class="flex items-center gap-stack-md z-10">
+<div class="w-6 h-6 rounded border-2 border-outline flex items-center justify-center peer-checked:bg-secondary peer-checked:border-secondary transition-all">
+<span class="material-symbols-outlined text-white text-[16px] hidden peer-checked:block">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Extra Cheese</span>
+</div>
+<span class="font-label-lg text-label-lg text-secondary z-10">+50 DA</span>
+<div class="absolute inset-0 bg-secondary-container/10 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</label>
+<!-- Checkbox Card 2 -->
+<label class="relative flex items-center justify-between p-stack-md rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-all group overflow-hidden">
+<input class="peer hidden" type="checkbox">
+<div class="flex items-center gap-stack-md z-10">
+<div class="w-6 h-6 rounded border-2 border-outline flex items-center justify-center peer-checked:bg-secondary peer-checked:border-secondary transition-all">
+<span class="material-symbols-outlined text-white text-[16px] hidden peer-checked:block">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Extra Cheddar</span>
+</div>
+<span class="font-label-lg text-label-lg text-secondary z-10">+70 DA</span>
+<div class="absolute inset-0 bg-secondary-container/10 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</label>
+<!-- Checkbox Card 3 -->
+<label class="relative flex items-center justify-between p-stack-md rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-all group overflow-hidden">
+<input class="peer hidden" type="checkbox">
+<div class="flex items-center gap-stack-md z-10">
+<div class="w-6 h-6 rounded border-2 border-outline flex items-center justify-center peer-checked:bg-secondary peer-checked:border-secondary transition-all">
+<span class="material-symbols-outlined text-white text-[16px] hidden peer-checked:block">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Extra Gruyère</span>
+</div>
+<span class="font-label-lg text-label-lg text-secondary z-10">+120 DA</span>
+<div class="absolute inset-0 bg-secondary-container/10 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</label>
+<!-- Checkbox Card 4 -->
+<label class="relative flex items-center justify-between p-stack-md rounded-lg border border-outline-variant cursor-pointer hover:bg-surface-container-high transition-all group overflow-hidden">
+<input class="peer hidden" type="checkbox">
+<div class="flex items-center gap-stack-md z-10">
+<div class="w-6 h-6 rounded border-2 border-outline flex items-center justify-center peer-checked:bg-secondary peer-checked:border-secondary transition-all">
+<span class="material-symbols-outlined text-white text-[16px] hidden peer-checked:block">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Extra Camembert</span>
+</div>
+<span class="font-label-lg text-label-lg text-secondary z-10">+150 DA</span>
+<div class="absolute inset-0 bg-secondary-container/10 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</label>
+</div>
+</section>
+<!-- Sides Section -->
+<section class="flex flex-col gap-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Complete Your Meal</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
+<!-- Side Card 1 -->
+<div class="relative group bg-surface border border-outline-variant rounded-lg p-stack-sm flex flex-col gap-unit hover:shadow-lg transition-all cursor-pointer overflow-hidden">
+<div class="w-full h-32 bg-surface-variant rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A serving of golden, crispy seasoned french fries in a premium paper container, highly detailed food photography, soft studio lighting, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhBsK71oBKslyU1xRbWd_RyZiSrxQ4-0s_QY1Mwf0UpawuTkn3nPjV-xdKaeJInQiyAr2v5UIP4M1qCIP0iIpkoZ-KppIPRoc9pZlkbkM-3Rn3d2Lc1YKkSKynTrLK5kZZRJE4wxRkBAxSj1GhJ7D7Zg8bZJ8lSKvpv79nju38bqGmAwX8cK1QHmxk2n9f233vl5KRkCK1h7jmi0s3IowQS5JFx--LpZoh2n0uB0Mry4k2Cg2ZP6t2">
+<div class="absolute top-2 right-2 glass-panel w-8 h-8 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary">add</span>
+</div>
+</div>
+<div class="px-unit">
+<p class="font-label-lg text-label-lg">Add Large Fries</p>
+<p class="font-body-md text-body-md text-secondary">+250 DA</p>
+</div>
+</div>
+<!-- Side Card 2 -->
+<div class="relative group bg-surface border border-outline-variant rounded-lg p-stack-sm flex flex-col gap-unit hover:shadow-lg transition-all cursor-pointer overflow-hidden">
+<div class="w-full h-32 bg-surface-variant rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A refreshing cold cola drink in a glass bottle with condensation and ice cubes, vibrant beverage photography, commercial style lighting, premium feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpz9qqNtkj9YwSRLQZDAtzMIOy7KpX3pm37PdYZ9cLN-Czcp849NYPJ_7ugPPghtwJIzGOqRlLRhp_1GbTgbO9jOZqUDdpBRFC2gVLbMIDYJRqcJ8ls-9n0JWD74qsptmkoWkaAYtoNKTxBQWZocwSkOze9lCbgq07mOvRt0KZH4rR1Byk4Deajf8AnQWh-U6-uhUY8fDuFBdmv8QzsMO-3tseU04LcDptMMfCuoaTiGr7tnf9H3or">
+<div class="absolute top-2 right-2 glass-panel w-8 h-8 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-primary">add</span>
+</div>
+</div>
+<div class="px-unit">
+<p class="font-label-lg text-label-lg">Add Cold Drink</p>
+<p class="font-body-md text-body-md text-secondary">+150 DA</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 w-full z-[60] glass-panel border-t border-outline-variant/30 px-container-padding py-stack-md flex flex-col md:flex-row justify-between items-center gap-stack-md shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.1)]">
+<div class="hidden md:flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Order Total</span>
+<span class="font-display-md text-headline-lg text-secondary" id="total-price">700 DA</span>
+</div>
+<button class="w-full md:w-auto px-stack-lg h-touch-target-min bg-secondary-container text-on-secondary-container font-headline-md text-headline-md rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-stack-md">
+<span class="">Add to Order</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">shopping_bag</span>
+</button>
+</div>
+<script>
+        let quantity = 1;
+        const basePrice = 700;
+        const qtyEl = document.getElementById('qty');
+        const priceEl = document.getElementById('total-price');
+
+        function updateDisplay() {
+            qtyEl.innerText = quantity;
+            priceEl.innerText = (quantity * basePrice) + " DA";
+        }
+
+        function increment() {
+            quantity++;
+            updateDisplay();
+            triggerHaptic();
+        }
+
+        function decrement() {
+            if (quantity > 1) {
+                quantity--;
+                updateDisplay();
+                triggerHaptic();
+            }
+        }
+
+        function triggerHaptic() {
+            // Visual feedback for touch interactions
+            const btn = event.currentTarget;
+            btn.classList.add('scale-90');
+            setTimeout(() => btn.classList.remove('scale-90'), 100);
+        }
+
+        // Simple observer for animation start
+        window.addEventListener('load', () => {
+            document.body.classList.add('opacity-0');
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease-out';
+                document.body.classList.remove('opacity-0');
+            }, 50);
+        });
+    </script>
+
+
+</body></html>

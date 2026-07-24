@@ -1,13 +1,42 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lexend:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-background text-on-background font-body-md text-body-md overflow-x-hidden antialiased; }
+  ::selection { @apply bg-secondary-container/30 text-on-secondary-container; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; line-height: 1; }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer components {
+  .glass-panel { @apply bg-white/70 backdrop-blur-xl border border-white/30; }
+  .glass-panel-dark { @apply bg-primary-container/15 backdrop-blur-lg border border-white/10; }
+  .glass-card { @apply bg-surface-container-low/80 backdrop-blur-md border border-outline-variant/20 shadow-elevation-1; }
+  .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scroll-hide::-webkit-scrollbar { display: none; }
+  .image-gradient-overlay { @apply absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent; }
+  .shimmer-loading { @apply bg-gradient-to-r from-surface-container-low via-surface-container to-surface-container-low bg-[length:200%_100%] animate-shimmer; }
+
+  .btn-pill { @apply h-touch-target-min px-stack-lg rounded-full font-headline-md shadow-lg flex items-center justify-center gap-stack-sm transition-all duration-300; }
+  .btn-primary { @apply btn-pill bg-secondary-container text-on-secondary-container hover:shadow-glow-secondary hover:brightness-105 active:scale-95; }
+  .btn-secondary { @apply btn-pill bg-primary text-on-primary hover:shadow-glow-primary hover:brightness-110 active:scale-95; }
+  .btn-outline { @apply btn-pill bg-surface border-2 border-primary text-primary hover:bg-primary hover:text-on-primary active:scale-95; }
+
+  .input-field { @apply w-full h-touch-target-min bg-surface border-2 border-outline-variant rounded-lg px-stack-md font-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all duration-200; }
+  .textarea-field { @apply w-full bg-surface border-2 border-outline-variant rounded-lg px-stack-md py-stack-sm font-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all duration-200 resize-none; }
+
+  .card-base { @apply bg-surface-container-low rounded-lg p-stack-md shadow-elevation-1 hover:shadow-elevation-2 transition-all duration-300; }
+  .price-badge { @apply glass-panel p-stack-md rounded-lg shadow-elevation-3 flex flex-col items-center; }
+  .order-pill-gradient { @apply px-stack-lg py-stack-sm rounded-full text-white shadow-elevation-3; background: linear-gradient(135deg, #00351c 0%, #0f4d2e 100%); }
+  .divider-accent { @apply w-full h-px bg-gradient-to-r from-transparent via-secondary-container to-transparent opacity-30; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .will-change-transform { will-change: transform; }
+  .will-change-opacity { will-change: opacity; }
 }

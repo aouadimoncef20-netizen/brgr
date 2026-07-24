@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BRGR | Street Tacos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdeaa",
+                        "on-secondary-fixed-variant": "#5f4100",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#404942",
+                        "on-primary-container": "#82bd95",
+                        "inverse-primary": "#98d4ab",
+                        "primary-fixed": "#b3f1c6",
+                        "outline": "#707971",
+                        "on-tertiary-container": "#afb0b0",
+                        "background": "#fcf9f8",
+                        "outline-variant": "#c0c9c0",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-secondary-fixed": "#271900",
+                        "on-surface": "#1c1b1b",
+                        "on-background": "#1c1b1b",
+                        "secondary-container": "#ffba31",
+                        "on-primary-fixed-variant": "#145131",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-highest": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-surface": "#313030",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffba31",
+                        "tertiary-container": "#414343",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container-high": "#eae7e7",
+                        "surface-tint": "#306948",
+                        "on-secondary-container": "#6e4c00",
+                        "secondary": "#7d5700",
+                        "primary-fixed-dim": "#98d4ab",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary": "#00351c",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-bright": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f0eded",
+                        "surface-dim": "#dcd9d9",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary": "#2b2d2d",
+                        "primary-container": "#0f4d2e",
+                        "on-primary-fixed": "#002110"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "56px",
+                        "unit": "8px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px",
+                        "container-padding": "48px",
+                        "stack-lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-md": ["Lexend"],
+                        "body-md": ["Inter"],
+                        "price-display": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "display-lg": ["Lexend"],
+                        "headline-md": ["Lexend"],
+                        "headline-lg-mobile": ["Lexend"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "display-md": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "price-display": ["32px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                        "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-lg": ["16px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .scrolled-header {
+            background: rgba(252, 249, 248, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .custom-checkbox:checked {
+            background-color: #ffba31;
+            border-color: #ffba31;
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 2s infinite;
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-[120px]">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center w-full px-container-padding h-touch-target-min bg-surface dark:bg-on-background transition-all duration-300">
+<div class="flex items-center gap-stack-sm">
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-display-md text-[24px] font-bold text-primary dark:text-primary-fixed-dim">BRGR</h1>
+</div>
+<div class="flex items-center gap-gutter">
+<span class="material-symbols-outlined text-on-surface hover:scale-105 transition-transform cursor-pointer">language</span>
+<span class="material-symbols-outlined text-on-surface hover:scale-105 transition-transform cursor-pointer">help</span>
+</div>
+</header>
+<main class="max-w-[1400px] mx-auto pt-touch-target-min">
+<!-- Hero Section -->
+<section class="relative w-full h-[50vh] md:h-[60vh] overflow-hidden">
+<img alt="Gourmet Street Tacos" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLvYTpAeV82bY-3IzSNsPAhNxx9biRu11IzBt8_TwHnCl0mruMvU2jqDZGpqKjH1Acnto-iHTiDxpOthRx5BcwrJIk-Qefq6I99by2B4uUrtQx7TdQ5wgfEwzCRbTO1OOBzE_GDTsi92GZNRcxwiyfx6dpmjsAgj7xNDTHVCqCYX4ja-4UblsQfe9eBKGeRg2RPeqBBWwwCn1QP_gamkN8_xpcVROldeuWnoLRLClAKHGM0yL6RxxBc84pk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</section>
+<!-- Content Canvas -->
+<div class="px-container-padding -mt-24 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Product Info -->
+<div class="lg:col-span-7 space-y-stack-lg">
+<div class="glass-panel p-stack-lg rounded-lg shadow-lg shadow-on-surface/5">
+<div class="flex justify-between items-start mb-stack-sm">
+<h2 class="font-headline-lg text-headline-lg text-primary">Street Tacos</h2>
+<span class="font-price-display text-price-display text-secondary">650 DA</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        A trio of hand-pressed corn tortillas filled with slow-braised brisket, pickled red onions, fresh radish, and our signature cilantro-lime crema.
+                    </p>
+<!-- Ingredients Section -->
+<div class="mt-stack-lg">
+<h3 class="font-label-lg text-label-lg text-on-surface mb-stack-sm">INGREDIENTS</h3>
+<div class="flex flex-wrap gap-stack-sm">
+<div class="flex items-center gap-unit bg-secondary-container text-on-secondary-container px-stack-md py-unit rounded-full font-label-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
+<span>Slow-braised Brisket</span>
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex items-center gap-unit bg-secondary-container text-on-secondary-container px-stack-md py-unit rounded-full font-label-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
+<span>Pickled Onions</span>
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex items-center gap-unit bg-secondary-container text-on-secondary-container px-stack-md py-unit rounded-full font-label-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
+<span>Cilantro-Lime Crema</span>
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex items-center gap-unit bg-secondary-container text-on-secondary-container px-stack-md py-unit rounded-full font-label-lg shadow-sm hover:scale-105 transition-transform cursor-pointer">
+<span>Fresh Radish</span>
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Customization Section -->
+<div class="bg-surface-container-low p-stack-lg rounded-lg">
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-md">Customization</h3>
+<div class="space-y-gutter">
+<label class="flex items-center justify-between p-stack-sm rounded-lg hover:bg-surface-variant transition-colors cursor-pointer group">
+<div class="flex items-center gap-gutter">
+<input class="w-7 h-7 rounded border-outline text-secondary focus:ring-secondary custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md">Extra Brisket</span>
+</div>
+<span class="font-label-lg text-label-lg text-secondary">+150 DA</span>
+</label>
+<label class="flex items-center justify-between p-stack-sm rounded-lg hover:bg-surface-variant transition-colors cursor-pointer group">
+<div class="flex items-center gap-gutter">
+<input class="w-7 h-7 rounded border-outline text-secondary focus:ring-secondary custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md">Add Avocado</span>
+</div>
+<span class="font-label-lg text-label-lg text-secondary">+80 DA</span>
+</label>
+<label class="flex items-center justify-between p-stack-sm rounded-lg hover:bg-surface-variant transition-colors cursor-pointer group">
+<div class="flex items-center gap-gutter">
+<input class="w-7 h-7 rounded border-outline text-secondary focus:ring-secondary custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md">Spicy Habanero Salsa</span>
+</div>
+<span class="font-label-lg text-label-lg text-secondary">+30 DA</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Side Selection (Bento Style) -->
+<div class="lg:col-span-5 space-y-stack-lg">
+<div class="bg-surface-container p-stack-lg rounded-lg border border-outline-variant/30 h-full">
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-md">Complete Your Meal</h3>
+<div class="grid grid-cols-1 gap-gutter">
+<!-- Meal Item 1 -->
+<div class="group relative overflow-hidden rounded-lg bg-white shadow-md hover:shadow-xl transition-all duration-300">
+<div class="h-40 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A macro photography shot of crispy golden French fries in a modern ceramic bowl, soft natural light reflecting off salt crystals, dark green background with minimalist aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDwDCPG6EMmwQCc0vLUL5-F9ylsyqex8WW3HGpN180UNA8kEbKGisrcqvC9IErCd4LJcrZ-6PjQLpQ-Jk_YsmL8tfB8WLeUnKj515qaOc0Povjlgk0pbGevGK2wRmP4KAHGHdPfFOGSAC7IsEFc2OKzwMg3mHUltlF0o1-E6rqcvwJQJK7pZDAAQua_mZoS9MLCgjPQbnYY7oNM7HWrgJbumqDsXkWFHG_axMXpd4jnF9N7axVMtE9H')"></div>
+<div class="p-stack-sm flex justify-between items-center">
+<div>
+<h4 class="font-label-lg text-label-lg">Large Fries</h4>
+<p class="text-secondary font-bold">250 DA</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Meal Item 2 -->
+<div class="group relative overflow-hidden rounded-lg bg-white shadow-md hover:shadow-xl transition-all duration-300">
+<div class="h-40 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A cold glass of sparkling soda with ice cubes and condensation, vibrant lime wedge on the rim, high-key lighting creating a refreshing and clean minimalist look, primary green accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyKxJp-lJEHHgIHDv3PCNVtMcTo0xAdKU2YaUB1Xuth9Vwc1T5pceBwC4A-U1D--Bu2m1bZO5elyoiCObGEIPwoKOQgnjTwknM4Dr-yS25IQlR8n-cL9DNh6pCE7hPU7xVYS5y76PoQ_6JEXFmzlGXIAnYAuUt8kPD8bgpEOLEOJtNyfbwhl3R8dIKakDLgneCOWVgZBo1pgGZN9hKr4O6FGrGuP5UPF_eJ8npAtqwynqlzQ3y1omP')"></div>
+<div class="p-stack-sm flex justify-between items-center">
+<div>
+<h4 class="font-label-lg text-label-lg">Cold Drink</h4>
+<p class="text-secondary font-bold">150 DA</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-40 bg-surface-container-highest dark:bg-tertiary-container shadow-lg rounded-t-lg px-container-padding py-stack-md flex justify-between items-center border-t border-outline-variant/10">
+<div class="flex flex-col">
+<span class="font-label-lg text-on-surface-variant">TOTAL PRICE</span>
+<span class="font-price-display text-price-display text-primary">650 DA</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="flex items-center bg-white rounded-full p-2 shadow-sm border border-outline-variant/20">
+<button class="w-12 h-12 flex items-center justify-center hover:bg-surface-variant rounded-full transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="w-12 text-center font-price-display text-[24px]">1</span>
+<button class="w-12 h-12 flex items-center justify-center hover:bg-surface-variant rounded-full transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<button class="bg-secondary-container text-on-secondary-container h-touch-target-min px-stack-lg rounded-lg font-headline-md flex items-center gap-stack-sm hover:scale-105 active:scale-95 transition-all shadow-md">
+<span>Add to Order</span>
+<span class="material-symbols-outlined">shopping_basket</span>
+</button>
+</div>
+</nav>
+<!-- Side Navigation Shell (from JSON) -->
+<div class="hidden lg:flex fixed right-0 top-0 h-full flex-col p-stack-md z-50 bg-surface-container-low/80 backdrop-blur-xl shadow-lg shadow-on-surface/15 w-[400px] rounded-l-lg translate-x-[340px] hover:translate-x-0 transition-transform duration-500 ease-in-out border-l border-outline-variant/20">
+<div class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Current Order</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Your Selection</p>
+</div>
+<div class="flex-1 space-y-gutter overflow-y-auto">
+<div class="flex items-center gap-stack-sm p-stack-sm bg-surface-variant/30 rounded-lg">
+<span class="material-symbols-outlined text-secondary">lunch_dining</span>
+<div class="flex-1">
+<p class="font-label-lg">Street Tacos</p>
+<p class="text-secondary font-bold">650 DA</p>
+</div>
+<span class="font-label-lg bg-secondary-container px-2 rounded">x1</span>
+</div>
+</div>
+<div class="mt-auto space-y-stack-md">
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-stack-md">
+<span class="font-headline-md">Total</span>
+<span class="font-price-display text-secondary">650 DA</span>
+</div>
+<button class="w-full h-touch-target-min bg-primary text-on-primary rounded-lg font-headline-md hover:bg-primary-container transition-all active:scale-95">
+                Continue
+            </button>
+</div>
+</div>
+<!-- Category Bottom Navigation (Mobile) -->
+<div class="lg:hidden fixed bottom-[96px] left-1/2 -translate-x-1/2 w-[90%] z-30 bg-surface-container-highest/90 backdrop-blur-md rounded-full shadow-xl flex justify-around items-center px-gutter py-stack-sm border border-outline-variant/20">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-unit opacity-50">
+<span class="material-symbols-outlined">lunch_dining</span>
+<span class="font-label-lg text-[10px]">Burgers</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-stack-md py-unit scale-110 shadow-md">
+<span class="material-symbols-outlined">tapas</span>
+<span class="font-label-lg text-[10px]">Tacos</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-unit opacity-50">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-lg text-[10px]">Medcook</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-unit opacity-50">
+<span class="material-symbols-outlined">local_drink</span>
+<span class="font-label-lg text-[10px]">Drinks</span>
+</div>
+</div>
+<script>
+        // Micro-interactions for quantity and scroll
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled-header', 'shadow-md');
+            } else {
+                header.classList.remove('scrolled-header', 'shadow-md');
+            }
+        });
+
+        // Add to order feedback
+        const addToOrderBtn = document.querySelector('button.bg-secondary-container');
+        addToOrderBtn.addEventListener('click', () => {
+            addToOrderBtn.innerHTML = '<span>Added!</span><span class="material-symbols-outlined">check_circle</span>';
+            addToOrderBtn.classList.replace('bg-secondary-container', 'bg-primary');
+            addToOrderBtn.classList.replace('text-on-secondary-container', 'text-on-primary');
+            
+            setTimeout(() => {
+                addToOrderBtn.innerHTML = '<span>Add to Order</span><span class="material-symbols-outlined">shopping_basket</span>';
+                addToOrderBtn.classList.replace('bg-primary', 'bg-secondary-container');
+                addToOrderBtn.classList.replace('text-on-primary', 'text-on-secondary-container');
+            }, 2000);
+        });
+    </script>
+</body></html>

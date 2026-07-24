@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cucumber Mint Cooler - BRGR Artisan Beverages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdeaa",
+                        "on-secondary-fixed-variant": "#5f4100",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#404942",
+                        "on-primary-container": "#82bd95",
+                        "inverse-primary": "#98d4ab",
+                        "primary-fixed": "#b3f1c6",
+                        "outline": "#707971",
+                        "on-tertiary-container": "#afb0b0",
+                        "background": "#fcf9f8",
+                        "outline-variant": "#c0c9c0",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-secondary-fixed": "#271900",
+                        "on-surface": "#1c1b1b",
+                        "on-background": "#1c1b1b",
+                        "secondary-container": "#ffba31",
+                        "on-primary-fixed-variant": "#145131",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-highest": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-surface": "#313030",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed-dim": "#ffba31",
+                        "tertiary-container": "#414343",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container-high": "#eae7e7",
+                        "surface-tint": "#306948",
+                        "on-secondary-container": "#6e4c00",
+                        "secondary": "#7d5700",
+                        "primary-fixed-dim": "#98d4ab",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary": "#00351c",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-bright": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f0eded",
+                        "surface-dim": "#dcd9d9",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary": "#2b2d2d",
+                        "primary-container": "#0f4d2e",
+                        "on-primary-fixed": "#002110"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "56px",
+                        "unit": "8px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px",
+                        "container-padding": "48px",
+                        "stack-lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-md": ["Lexend"],
+                        "body-md": ["Inter"],
+                        "price-display": ["Lexend"],
+                        "headline-lg": ["Lexend"],
+                        "display-lg": ["Lexend"],
+                        "headline-md": ["Lexend"],
+                        "headline-lg-mobile": ["Lexend"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "display-md": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "price-display": ["32px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                        "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-lg": ["16px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            background-color: #fcf9f8;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-chip {
+            background-color: #ffba31;
+            color: #271900;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-secondary-fixed selection:text-on-secondary-fixed overflow-x-hidden">
+<!-- Top App Bar (Shared Component) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface flex justify-between items-center w-full px-container-padding h-touch-target-min transition-all duration-300">
+<div class="flex items-center gap-stack-md">
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-display-md text-display-md font-bold text-primary">BRGR</h1>
+</div>
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-headline-md p-unit hover:scale-105 transition-transform duration-200 cursor-pointer">language</span>
+<span class="material-symbols-outlined text-primary text-headline-md p-unit hover:scale-105 transition-transform duration-200 cursor-pointer">help</span>
+</div>
+</header>
+<main class="pt-touch-target-min pb-40">
+<!-- Hero Section -->
+<section class="relative w-full h-[60vh] overflow-hidden">
+<img alt="Cold soda and juices in elegant glasses" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtDzenP_b6PfIIEoYALo7mKvoooW5h_GdPglyryOBZZpSZlGiSbimv4HjtL-3WbBMPP-u4GAnN5Lt_Bvb6LlOZ6OE03HJ-nXLQEtJKsAiOxKb66fEnOHRstfrZgOU9BBztbI6a-wpu8aLrKSLpAz87JxrJb4ivx5au0wVVUJkmaZbzWFf6fjynXNUwMAxXo3Ib2LBOyKW8DXyvVomfbadpCbBqtu2n6AgkTFPztbhzpSGJfBPL21Yl71w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<!-- Floating Detail Card (Desktop) -->
+<div class="absolute bottom-stack-lg left-container-padding hidden md:block">
+<div class="glass-panel p-stack-lg rounded-lg max-w-xl shadow-lg">
+<span class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit inline-block">Artisan Beverages</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-unit">Cucumber Mint Cooler</h2>
+<div class="font-price-display text-price-display text-secondary">350 DA</div>
+</div>
+</div>
+</section>
+<!-- Content Canvas -->
+<div class="max-w-7xl mx-auto px-container-padding -mt-stack-lg relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Main Info Col -->
+<div class="lg:col-span-8 space-y-stack-lg">
+<!-- Mobile Title/Price -->
+<div class="md:hidden space-y-unit">
+<span class="font-label-lg text-label-lg text-primary uppercase tracking-widest">Artisan Beverages</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Cucumber Mint Cooler</h2>
+<div class="font-price-display text-price-display text-secondary">350 DA</div>
+</div>
+<!-- Description -->
+<div class="bg-surface-container-low p-stack-lg rounded-lg border border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">Description</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            Our signature house-made refreshment. Freshly pressed cucumber juice infused with garden mint and a touch of organic agave syrup.
+                        </p>
+</div>
+<!-- Ingredients -->
+<div class="space-y-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Ingredients</h3>
+<div class="flex flex-wrap gap-stack-sm">
+<div class="px-stack-md py-stack-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-lg flex items-center gap-unit hover:bg-secondary-fixed transition-colors cursor-default">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+                                Fresh Cucumber
+                            </div>
+<div class="px-stack-md py-stack-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-lg flex items-center gap-unit hover:bg-secondary-fixed transition-colors cursor-default">
+<span class="material-symbols-outlined text-[20px]">heat</span>
+                                Garden Mint
+                            </div>
+<div class="px-stack-md py-stack-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-lg flex items-center gap-unit hover:bg-secondary-fixed transition-colors cursor-default">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+                                Organic Agave
+                            </div>
+<div class="px-stack-md py-stack-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-lg flex items-center gap-unit hover:bg-secondary-fixed transition-colors cursor-default">
+<span class="material-symbols-outlined text-[20px]">bubble_chart</span>
+                                Sparkling Spring Water
+                            </div>
+</div>
+</div>
+<!-- Complete Your Meal (Bento Pattern) -->
+<div class="space-y-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Complete Your Meal</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<!-- Bento Card 1 -->
+<div class="group bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/30 hover:shadow-lg transition-all duration-300">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of 'Le Big' burger with molten cheddar, crisp lettuce, and artisan bun, professionally lit to emphasize texture and flavor in a premium restaurant setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIO2hvo1oEu4tQIz9MkvchX9ns2xvxhL2TYdGdBAMfpZkqWRUzUAectLGP0dLDm-LtiRV2Ub9ipNRwzlGB-woAnhC7uuAKB-ETPQsG8iNBpVOOV0BBSPxa_ofa5o_itHrH7GMbYsN5skwu-BXfC6gJV9ZUdaWd9V1BxymXXkm4I0_fDb6O-dXMhGiHggiTGyzP5MwMVJFh4iyaN4eFQMgL7xtw5Otk8DnPPnpPD28OTU7s7mmnjSZK"/>
+<div class="absolute top-unit right-unit glass-panel px-unit py-1 rounded-full font-label-lg text-primary text-[14px]">Popular</div>
+</div>
+<div class="p-stack-md flex justify-between items-center">
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface">Le Big</h4>
+<p class="font-body-md text-on-surface-variant">Signature Burger</p>
+</div>
+<button class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Bento Card 2 -->
+<div class="group bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/30 hover:shadow-lg transition-all duration-300">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Three authentic street tacos with marinated carne asada, fresh cilantro, and white onions on corn tortillas, bright vibrant colors with a side of lime in a clean minimalist presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyZH2IOW3fht3gaSXqdu1bDEPrN-AuXy9GcWzO6KK1bObvVP2ll9pxeWvDuR-VzveszigECQ_V8wwda-a8KwtoHaqLSqKJVS63t47mt4nRgWTT5a6LCXE3MbvzGmnm59qal3KyakVdowL5-aUGVmig_C1q9GHMdgPFbIbaWiUooN8TabJpG0L1-emxYIHUJ49uenAIajnuaA1SiSe-2VukLdkZjONmwhiMNzlDaIOOM5aLzjPNRH4w"/>
+</div>
+<div class="p-stack-md flex justify-between items-center">
+<div>
+<h4 class="font-headline-md text-[20px] text-on-surface">Tacos Al Pastor</h4>
+<p class="font-body-md text-on-surface-variant">3 Pieces</p>
+</div>
+<button class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Customization Sidebar -->
+<div class="lg:col-span-4">
+<div class="sticky top-24 space-y-stack-lg">
+<!-- Ice Level Selector -->
+<div class="bg-surface-container-low p-stack-md rounded-lg border border-outline-variant/30">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-stack-sm uppercase tracking-wider">Ice Level</h3>
+<div class="grid grid-cols-2 gap-unit">
+<button class="h-touch-target-min rounded-full border border-outline font-label-lg text-on-surface-variant hover:border-secondary transition-all active:scale-95">None</button>
+<button class="h-touch-target-min rounded-full border border-outline font-label-lg text-on-surface-variant hover:border-secondary transition-all active:scale-95">Light</button>
+<button class="h-touch-target-min rounded-full bg-secondary-container text-on-secondary-container font-label-lg active:scale-95 shadow-sm">Normal</button>
+<button class="h-touch-target-min rounded-full border border-outline font-label-lg text-on-surface-variant hover:border-secondary transition-all active:scale-95">Extra</button>
+</div>
+</div>
+<!-- Sweetness Selector -->
+<div class="bg-surface-container-low p-stack-md rounded-lg border border-outline-variant/30">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-stack-sm uppercase tracking-wider">Sweetness</h3>
+<div class="flex items-center justify-between bg-surface-container px-stack-md h-touch-target-min rounded-full border border-outline-variant">
+<button class="text-secondary hover:scale-125 transition-transform"><span class="material-symbols-outlined">remove</span></button>
+<span class="font-display-md text-[24px] text-on-surface">100%</span>
+<button class="text-secondary hover:scale-125 transition-transform"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+<!-- Nutrition Quick Facts -->
+<div class="p-stack-md rounded-lg border border-dashed border-outline-variant">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-stack-sm">NUTRITION FACTS</h3>
+<div class="flex justify-between text-on-surface font-label-lg">
+<span>Calories</span>
+<span>120 kcal</span>
+</div>
+<div class="w-full h-[1px] bg-outline-variant my-2"></div>
+<div class="flex justify-between text-on-surface font-label-lg">
+<span>Sugar</span>
+<span>12g</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Interaction Bar (Fixed Bottom Bar) -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-highest dark:bg-tertiary-container shadow-lg flex justify-around items-center px-gutter py-stack-md rounded-t-lg backdrop-blur-md">
+<div class="flex items-center gap-stack-md w-full max-w-7xl mx-auto px-container-padding">
+<div class="hidden sm:flex flex-col">
+<span class="font-label-lg text-on-surface-variant">Total Order</span>
+<span class="font-price-display text-primary">350 DA</span>
+</div>
+<div class="flex-grow flex justify-end gap-stack-sm">
+<!-- Quantity Selector -->
+<div class="flex items-center bg-surface h-touch-target-min px-unit rounded-full border border-outline-variant shadow-sm">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined">remove</span></button>
+<span class="w-12 text-center font-display-md text-[20px]">1</span>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined">add</span></button>
+</div>
+<!-- Add to Order Button -->
+<button class="bg-secondary-container text-on-secondary-container font-headline-md h-touch-target-min px-stack-lg rounded-lg flex items-center justify-center gap-unit shadow-md hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span>Add to Order</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        // Simple scale effect for interactive elements
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.95)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Top bar glass effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('glass-panel', 'shadow-sm');
+                header.classList.remove('bg-surface');
+            } else {
+                header.classList.remove('glass-panel', 'shadow-sm');
+                header.classList.add('bg-surface');
+            }
+        });
+    </script>
+</body></html>

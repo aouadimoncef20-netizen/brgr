@@ -1,0 +1,47 @@
+export const categories = [
+  {
+    id: "burgers",
+    name: "Burgers",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop",
+    icon: "lunch_dining",
+    color: "bg-secondary-container",
+    hasImage: true,
+  },
+  {
+    id: "tacos",
+    name: "Tacos",
+    image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400&h=300&fit=crop",
+    icon: "tapas",
+    color: "bg-surface-container-high",
+    hasImage: true,
+  },
+  {
+    id: "medcook",
+    name: "Medcook",
+    icon: "restaurant",
+    color: "bg-surface-container-high",
+    hasImage: false,
+  },
+  {
+    id: "tenders",
+    name: "Tenders",
+    icon: "flatware",
+    color: "bg-surface-container-high",
+    hasImage: false,
+  },
+  {
+    id: "drinks",
+    name: "Drinks",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=300&fit=crop",
+    icon: "local_drink",
+    color: "bg-surface-container-high",
+    hasImage: true,
+  },
+  {
+    id: "packs",
+    name: "Packs",
+    icon: "inventory_2",
+    color: "bg-surface-container-high",
+    hasImage: false,
+  },
+];
