@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 const ProductCard = ({ product, onAddToCart, onClick, index = 0 }) => {
-  const isPack = product.category === "packs";
+  const isPack = product.category.includes("packs");
 
   return (
     <motion.div

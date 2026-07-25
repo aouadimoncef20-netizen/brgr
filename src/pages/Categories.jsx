@@ -10,7 +10,7 @@ import { categories } from "../data/categories";
 import { getProductsByCategory } from "../data/products";
 import useCartStore from "../store/cartStore";
 
-const mainCategories = ["burgers", "tacos", "medcook", "tenders", "drinks", "packs"];
+const mainCategories = ["burgers", "medcooka", "medcook", "tacos", "tenders", "addons", "extras", "drinks", "solo-packs", "duo-packs", "family-packs"];
 
 const Categories = () => {
   const navigate = useNavigate();
@@ -89,12 +89,32 @@ const Categories = () => {
             const cat = categories.find((c) => c.id === catId);
             const catProducts = getProductsByCategory(catId);
             if (!cat || catProducts.length === 0) return null;
+
+            // Group by sizeLabel if present (e.g. Medium/Large for Medcooka, Tacos)
+            const sizes = [...new Set(catProducts.map((p) => p.sizeLabel).filter(Boolean))];
+            const hasSizes = sizes.length > 0;
+
             return (
               <div key={catId} id={`section-${catId}`}>
-                <SectionTitle title={cat.name} action={{ label: "View All", onClick: () => {} }} />
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mb-stack-lg">
-                  {catProducts.map((product, i) => <ProductCard key={product.id} product={product} onClick={handleProductClick} onAddToCart={handleQuickAdd} index={i} />)}
-                </div>
+                {!hasSizes && (
+                  <>
+                    <SectionTitle title={cat.name} action={{ label: "View All", onClick: () => {} }} />
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mb-stack-lg">
+                      {catProducts.map((product, i) => <ProductCard key={product.id} product={product} onClick={handleProductClick} onAddToCart={handleQuickAdd} index={i} />)}
+                    </div>
+                  </>
+                )}
+                {hasSizes && sizes.map((size) => {
+                  const filtered = catProducts.filter((p) => p.sizeLabel === size);
+                  return (
+                    <div key={size} className="mb-stack-lg">
+                      <SectionTitle title={`${cat.name} — ${size}`} />
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                        {filtered.map((product, i) => <ProductCard key={product.id} product={product} onClick={handleProductClick} onAddToCart={handleQuickAdd} index={i} />)}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             );
           })}
@@ -147,7 +167,7 @@ const Categories = () => {
       {/* Quick Category Switcher - Desktop only */}
       <div className="hidden lg:flex fixed left-0 bottom-0 top-touch-target-min w-[56px] flex-col items-center justify-center z-40">
         <div className="bg-surface/50 backdrop-blur-md border border-outline-variant/10 rounded-r-xl py-stack-md px-2 flex flex-col items-center gap-stack-md shadow-elevation-2">
-          {categories.slice(0, 4).map((cat) => (
+          {categories.slice(0, 8).map((cat) => (
             <motion.button key={cat.id} whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.9 }} onClick={() => handleCategoryClick(cat.id)}
               className={`w-10 h-10 flex items-center justify-center rounded-xl cursor-pointer transition-all duration-300 ${
                 activeCategory === cat.id ? "bg-secondary-container text-on-secondary-container shadow-elevation-2 scale-110" : "text-on-surface-variant/60 hover:text-on-surface-variant hover:bg-surface-variant/50"
